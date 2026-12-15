@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Visit Ian’s sketch wall and discover his love for portraiture, drawing, and collaboration.">
+<title>Ian · Open Sketchbook | Group 4</title>
+<style>
+  :root{
+    --bg:#f4f2ee; --ink:#1f1f1f; --muted:#5f5b55; --accent:#c2410c; --card:#fff; --line:#d8d3ca;
+    --serif:"Playfair Display",Georgia,"Times New Roman",serif; --sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{--bg:#fff8e7; --ink:#f1eee8; --muted:#b5afa5; --accent:#fb923c; --card:#232323; --line:#3a3a3a}
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.65}
+  img{max-width:100%;display:block}
+  a{color:var(--accent)}
+  :focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+  .skip{position:absolute;left:-999px;top:0;background:var(--ink);color:var(--bg);padding:.5rem 1rem}
+  .skip:focus{left:0;z-index:10}
+
+  header.site{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;align-items:center;padding:1rem 1.5rem;border-bottom:1px solid var(--line)}
+  .brand{font-family:var(--serif);text-decoration:none;color:var(--ink);font-size:1.1rem}
+  .brand strong{color:var(--accent)}
+  nav ul{display:flex;gap:1.25rem;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+  nav a{color:var(--muted);text-decoration:none}
+  nav a:hover,nav a[aria-current="page"]{color:var(--accent);text-decoration:underline}
+
+  main{max-width:1000px;margin:0 auto;padding:0 1.5rem}
+  section{padding:3.5rem 0}
+  h1,h2,h3{font-family:var(--serif);line-height:1.15;margin:0 0 .75rem}
+  h1{font-size:clamp(2.8rem,9vw,5.5rem)}
+  h1 em{color:var(--accent)}
+  h2{font-size:clamp(1.8rem,5vw,2.6rem)}
+  h3{font-size:1.2rem}
+  .kicker{color:var(--accent);font-weight:600;margin:0 0 .5rem}
+  .btn{display:inline-block;background:var(--ink);color:var(--bg);padding:.75rem 1.4rem;border-radius:999px;text-decoration:none}
+  .btn:hover{background:var(--accent);color:#fff}
+  figure{margin:0}
+  figcaption{font-size:.85rem;color:var(--muted);margin-top:.4rem}
+  .note{font-size:.85rem;color:var(--muted)}
+
+  .hero{display:grid;gap:2rem;align-items:center}
+  .hero img{border-radius:6px;aspect-ratio:4/5;object-fit:cover;width:100%}
+  @media(min-width:760px){.hero{grid-template-columns:1.1fr 1fr}}
+
+  .about{display:grid;gap:2rem;align-items:start}
+  .about img{border-radius:6px;width:100%;max-width:340px}
+  .reg{font-size:.9rem;color:var(--muted);margin-top:.6rem}
+  @media(min-width:760px){.about{grid-template-columns:340px 1fr}}
+
+  .wall{display:grid;gap:1rem;margin:1.5rem 0}
+  @media(min-width:760px){.wall{grid-template-columns:repeat(3,1fr);align-items:start}}
+  details{background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+  summary{cursor:pointer;list-style:none;display:block}
+  summary::-webkit-details-marker{display:none}
+  summary img{aspect-ratio:1;object-fit:cover;width:100%}
+  .label{display:flex;justify-content:space-between;padding:.8rem 1rem;font-family:var(--serif);font-weight:700}
+  .label::after{content:"+";color:var(--accent)}
+  details[open] .label::after{content:"–"}
+  details p{margin:0;padding:0 1rem 1rem;color:var(--muted)}
+
+  .steps{display:grid;gap:1rem;margin-top:1.5rem}
+  .step{border-left:3px solid var(--accent);padding:.25rem 0 .25rem 1rem}
+  .step strong{display:block}
+  @media(min-width:760px){.steps{grid-template-columns:repeat(3,1fr)}}
+
+  .detail{display:grid;gap:2rem;align-items:center}
+  .detail img{border-radius:6px;width:100%}
+  @media(min-width:760px){.detail{grid-template-columns:1fr 1fr}}
+
+  .placeholder{border:1px dashed var(--line);border-radius:8px;padding:1.1rem;margin:1rem 0;color:var(--muted)}
+
+  .toc{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:.6rem 1.5rem;overflow-x:auto}
+.toc ul{display:flex;flex-wrap:nowrap;gap:1.25rem;list-style:none;margin:0;padding:0;white-space:nowrap}
+h2[id]{scroll-margin-top:4rem}
+.kit{list-style:none;padding:0;margin:1rem 0;display:grid;gap:.6rem}
+.kit li{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:.75rem 1rem}
+.kit strong{color:var(--accent)}
+  form{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:1.5rem;display:grid;gap:1rem;max-width:620px;margin-top:1rem}
+label{display:grid;gap:.3rem;font-weight:600}
+input,select,textarea{font:inherit;padding:.65rem .8rem;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+textarea{min-height:110px}
+button.btn{border:0;font:inherit;cursor:pointer}
+#preview{border-left:4px solid var(--accent);padding:.75rem 1rem;background:var(--bg);border-radius:0 8px 8px 0;white-space:pre-line}
+#preview[hidden]{display:none}
+  footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;padding:2rem 1.5rem;border-top:1px solid var(--line);color:var(--muted)}
+  footer a{color:inherit}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site">
+  <a class="brand" href="index.html"><strong>G4</strong> Home</a>
+  <nav aria-label="Group members">
+    <ul>
+      <li><a href="sumayiya.html">Sumaiya</a></li>
+      <li><a href="shuraifah.html">Shuraifah</a></li>
+      <li><a href="ian.html" aria-current="page">Ian</a></li>
+      <li><a href="martin.html">Martin</a></li>
+          <li><a href="My-journal.html">Daniel</a> </li> 
+      
+    </ul>
+  </nav>
+</header>
+  <nav class="toc" aria-label="On this page">
+  <ul>
+    <li><a href="#about-h">About</a></li>
+    <li><a href="#gallery">Sketch wall</a></li>
+    <li><a href="#process-h">Process</a></li>
+    <li><a href="#journey-h">Journey</a></li>
+    <li><a href="#kit-h">Kit</a></li>
+    <li><a href="#wall2-h">Your thoughts</a></li>
+  </ul>
+</nav>
+
+<main id="main">
+  <section class="hero">
+    <div>
+      <p class="kicker">Ian’s open sketchbook</p>
+      <h1>Face <em>value.</em></h1>
+      <p>Come in. Pick a face. Stay for the expression. I’m Ian, and this is where my conversations turn into drawings.</p>
+      <a class="btn" href="#gallery">Enter the sketch wall ↘</a>
+    </div>
+    <figure>
+      <img src="images/ian.jpg" alt="Illustrated portrait study with drawn lines and shading">
+      <figcaption>Portrait study / illustrative artwork</figcaption>
+    </figure>
+  </section>
+
+  <section class="about" aria-labelledby="about-h">
+    <figure>
+      <a href="images/ian.jpg">
+        <img src="images/ian.jpg" alt="KYEYUNE IAN">
+      </a>
+      <p class="reg"><strong>KYEYUNE IAN</strong><br>Registration Number: 25/U/03842/PS</p>
+    </figure>
+    <div>
+      <h2 id="about-h">Off the page</h2>
+      <p>I’ll happily start a conversation with somebody I just met. I like the moment a joke lands and a face changes before either of us says another word. That flicker is the sort of thing I want to draw.</p>
+      <p>I work things out with a pencil. A crooked first line can lead somewhere interesting, and I’m usually curious enough to follow it. Portraits give that playful energy a focus.</p>
+    </div>
+  </section>
+
+  <section id="gallery" aria-labelledby="wall-h">
+    <p class="kicker">Works in view</p>
+    <h2 id="wall-h">Sketch wall</h2>
+    <p>Open a study to read what I look for in a drawing. These photographs show a portrait at different levels of detail.</p>
+    <div class="wall">
+      <details>
+        <summary>
+          <img src="images/ian1.jpg" alt="Shaded portrait on paper" loading="lazy">
+          <span class="label">Contour</span>
+        </summary>
+        <p>I follow the outer edge before adding detail. A single change of angle can give a profile its character.</p>
+      </details>
+      <details>
+        <summary>
+          <img src="images/ian2.jpg" alt="Drawing hand below a developing portrait" loading="lazy">
+          <span class="label">Expression</span>
+        </summary>
+        <p>I look for the small lift of a brow or the tilt of a mouth. That’s often where the energy sits.</p>
+      </details>
+      <details>
+        <summary>
+          <img src="images/ian3.jpg" alt="Framed view of the portrait" loading="lazy">
+          <span class="label">Light &amp; shadow</span>
+        </summary>
+        <p>I squint at the big shapes first. Light across a cheek can describe the face with very few lines.</p>
+      </details>
+    </div>
+
+    <h2>Next on paper</h2>
+    <p>I want to loosen up my lines, catch more expressions, and make room for other people’s ideas. A commission or a collaboration would give me a new face, a fresh question, and a reason to experiment.</p>
+  </section>
+
+  <section class="detail" aria-labelledby="process-h">
+    <div>
+      <p class="kicker">Studio process</p>
+      <h2 id="process-h">Inside the portrait</h2>
+      <p>In the close-up, a hand rests near the unfinished drawing. Look at the space between the eye sockets and the forehead. Even before the rest of the page is filled, those shadows give the face volume.</p>
+      <p class="note">Portfolio study from the supplied photographs. The sitter, medium and project date have not been documented.</p>
+    </div>
+    <figure>
+      <a href="images/ian2.jpg">
+        <img src="images/ian2.jpg" alt="A portrait in progress, with the drawing hand visible" loading="lazy">
+      </a>
+      <figcaption>A portrait in progress, with the drawing hand visible</figcaption>
+    </figure>
+  </section>
+<section aria-labelledby="kit-h">
+  <p class="kicker">Tools of the trade</p>
+  <h2 id="kit-h">My sketching kit</h2>
+  <ul class="kit">
+    <li><strong>Soft pencils</strong> for quick, loose first lines</li>
+    <li><strong>Hard pencils</strong> for fine detail and edges</li>
+    <li><strong>Kneaded eraser</strong> for lifting light out of shadows</li>
+    <li><strong>Blending stump</strong> for smooth, soft shading</li>
+    <li><strong>Sketchbook</strong> that goes everywhere with me</li>
+  </ul>
+</section>
+  <section aria-labelledby="journey-h">
+    <p class="kicker">Creative journey</p>
+    <h2 id="journey-h">From a look to a line</h2>
+    <div class="steps">
+      <div class="step"><strong>Observe · the expression</strong>I look for the detail that makes a face feel particular. A tilt of the head can say more than a carefully drawn outline.</div>
+      <div class="step"><strong>Draw · place the shadows</strong>I want a few strong marks to carry the expression. Looking between the photograph and the drawing helps me decide where to soften an edge.</div>
+      <div class="step"><strong>Next · try another approach</strong>My aim is to let more movement into my lines while keeping the sitter recognisable.</div>
+    </div>
+  </section>
+
+  <section aria-labelledby="wall2-h">
+    <p class="kicker">Studio wall</p>
+    <h2 id="wall2-h">What caught your eye?</h2>
+    <p>Look again at the sketch wall. Which mark first made the face feel alive to you? This space is reserved for reader observations and sketches shared with permission.</p>
+    <div class="placeholder">Studio social feed · awaiting a connected account.</div>
+    <form id="reaction">
+  <h3>Share what you noticed</h3>
+  <label>Your name <input type="text" name="name" required autocomplete="name"></label>
+  <label>Which study caught your eye?
+    <select name="study">
+      <option>Contour</option>
+      <option>Expression</option>
+      <option>Light &amp; shadow</option>
+      <option>Inside the portrait</option>
+    </select>
+  </label>
+  <label>What made it feel alive? <textarea name="comment" required></textarea></label>
+  <button class="btn" type="submit">Preview my reaction</button>
+  <div id="preview" role="status" aria-live="polite" hidden></div>
+  <p class="note">Demo form. Your reaction is previewed on this device only and never sent or stored.</p>
+</form>
+    
+  </section>
+</main>
+
+<footer>
+  <a href="index.html">G4 · Beyond the Classroom</a>
+  <a href="martin.html">Meet Martin →</a>
+</footer>
+  <script>
+  document.getElementById('reaction').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var f = new FormData(this), box = document.getElementById('preview');
+    box.textContent = 'Preview only (nothing was sent)\n' +
+      'Name: ' + f.get('name') + '\n' +
+      'Study: ' + f.get('study') + '\n' +
+      'Comment: ' + f.get('comment');
+    box.hidden = false;
+  });
+</script>
+</body>
+</html>

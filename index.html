@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Meet Sumaiya, Shuraifah, Ian, Martin and Daniel, five university students sharing their worlds of fragrance, modest fashion, portraiture, catering and sports.">
+  <title>Group 4 — Beyond the Classroom</title>
+  <style>
+  /* Hero */
+.hero {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 4rem 1.5rem 1rem;
+  text-align: center;
+}
+.kicker {
+  color: var(--muted);
+  font-style: italic;
+  margin-bottom: 1rem;
+}
+.hero h1 {
+  font-size: clamp(2.2rem, 7vw, 4.5rem);
+  font-weight: 400;
+  letter-spacing: .04em;
+  line-height: 1.1;
+  margin-bottom: 1.25rem;
+}
+.hero h1 em {
+  color: var(--accent);
+  font-style: italic;
+}
+.tagline {
+  max-width: 32rem;
+  margin: 0 auto 2rem;
+  color: var(--muted);
+  font-size: 1.1rem;
+}
+.btn {
+  display: inline-block;
+  padding: .75rem 1.6rem;
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  transition: background .3s, color .3s;
+}
+    :root {
+      --bg: #faf8f5;
+      --ink: #1d1b19;
+      --muted: #6b6560;
+      --line: #e3ddd5;
+      --accent: #8a4b3a;
+      --max: 1100px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: Georgia, "Times New Roman", serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    .skip-link {
+      position: absolute; left: -999px; top: 0;
+      background: var(--ink); color: #fff; padding: .5rem 1rem;
+    }
+    .skip-link:focus { left: 0; z-index: 100; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+    /* Header */
+    .site-header {
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 1rem;
+      max-width: var(--max); margin: 0 auto; padding: 1.25rem 1.5rem;
+    }
+    .brand strong { margin-right: .4rem; }
+    .site-header nav { display: flex; gap: 1.5rem; color: var(--muted); }
+    .site-header nav a:hover { color: var(--ink); }
+
+  /* Hero gallery: polaroid style */
+.hero-gallery {
+  max-width: 520px;
+  margin: 3rem auto 0;
+  padding: 0 1.5rem 2rem;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.8rem 1.4rem;
+}
+.hero-gallery a {
+  display: block;
+  background: #fffdf7;
+  padding: 8px 8px 0;
+  box-shadow: 0 6px 16px rgba(0,0,0,.18);
+  transition: transform .3s;
+}
+.hero-gallery a:nth-child(1) { transform: rotate(-3deg); }
+.hero-gallery a:nth-child(2) { transform: rotate(2deg) translateY(10px); }
+.hero-gallery a:nth-child(3) { transform: rotate(2deg); }
+.hero-gallery a:nth-child(4) { transform: rotate(-2deg) translateY(10px); }
+.hero-gallery a:hover { transform: rotate(0) scale(1.04); z-index: 2; }
+.hero-gallery img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+.hero-gallery .cap {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: .9rem .3rem;
+  font-family: "Courier New", monospace;
+  font-size: .68rem;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+}
+    /* Hero gallery */
+    .hero-gallery {
+      max-width: var(--max); margin: 2rem auto 0; padding: 0 1.5rem;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;
+    }
+    .hero-gallery a { position: relative; display: block; overflow: hidden; border-radius: 6px; }
+    .hero-gallery img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; transition: transform .4s; }
+    .hero-gallery a:hover img { transform: scale(1.04); }
+    .hero-gallery span {
+      position: absolute; left: 0; right: 0; bottom: 0;
+      padding: 1.5rem .9rem .8rem; color: #fff;
+      background: linear-gradient(transparent, rgba(0,0,0,.65));
+    }
+
+    /* Sections */
+    section { max-width: var(--max); margin: 0 auto; padding: 4rem 1.5rem; }
+    .eyebrow { color: var(--muted); font-style: italic; margin-bottom: .5rem; }
+    section h2 { font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 400; margin-bottom: 1rem; }
+    .intro { max-width: 36rem; color: var(--muted); margin-bottom: 2.5rem; }
+
+    /* Member cards */
+    .members-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 2rem;
+    }
+    .member img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 6px; margin-bottom: 1rem; }
+    .member .topic { color: var(--accent); font-style: italic; }
+    .member h3 { font-size: 1.15rem; font-weight: 700; margin: .2rem 0; }
+    .member .reg { font-size: .9rem; color: var(--muted); margin-bottom: .6rem; }
+    .member p.bio { margin-bottom: .8rem; }
+    .member .read { border-bottom: 1px solid var(--ink); }
+
+    /* Philosophy */
+    .philosophy { border-top: 1px solid var(--line); }
+    .philosophy p { max-width: 40rem; margin-bottom: 1rem; }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--line);
+      max-width: var(--max); margin: 0 auto; padding: 2rem 1.5rem;
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem;
+    }
+    .site-footer nav { display: flex; gap: 1.25rem; flex-wrap: wrap; color: var(--muted); }
+    .site-footer nav a:hover { color: var(--ink); }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <a class="brand" href="index.html"><strong>G4</strong> Beyond the Classroom</a>
+    <nav aria-label="Primary">
+      <a href="#members">The members</a>
+      <a href="#philosophy">Our philosophy</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <div class="hero">
+      <p class="kicker">The collective journal</p>
+      <h1>WELCOME TO <em>GROUP 4</em></h1>
+      <p class="tagline">
+        Five Individuals. Five Personalities.<br>
+        Five Passions. One Collective Story.
+      </p>
+      <a class="btn" href="#members">Meet the collective ↓</a>
+    </div>
+
+<div class="hero-gallery">
+  <a href="sumayia.html">
+    <img src="images/sumayia.jpg" alt="">
+    <div class="cap"><span>The scent edit</span><span>↗</span></div>
+  </a>
+  <a href="shuraifah.html">
+    <img src="images/umar.jpg" alt="">
+    <div class="cap"><span>In quiet folds</span><span>↗</span></div>
+  </a>
+  <a href="ian.html">
+    <img src="images/ian.jpg" alt="">
+    <div class="cap"><span>Face to face</span><span>↗</span></div>
+  </a>
+  <a href="martin.html">
+    <img src="images/martin.jpg" alt="">
+    <div class="cap"><span>At the table</span><span>↗</span></div>
+  </a>
+  <a href="My-journal.html">
+    <img src="images/had.jpg" alt="">
+    <div class="cap"><span>At the table</span><span>↗</span></div>
+  </a>
+</div>
+
+    <!-- Members -->
+    <section id="members">
+      <p class="eyebrow">Inside the journal</p>
+      <h2>Meet the collective.</h2>
+      <p class="intro">Come spend a little time with us outside the lecture hall. Pick a journal to meet the person behind the passion.</p>
+
+      <div class="members-grid">
+        <article class="member">
+          <img src="images/sumayia.jpg" alt="NYANGOMA SUMAIYA">
+          <p class="topic">Fragrance</p>
+          <h3>NYANGOMA SUMAIYA</h3>
+          <p class="reg">Registration Number: 25/U/04046/EVE</p>
+          <p class="bio">Playful and outspoken, Sumaiya turns a conversation about perfume into a search for someone’s signature scent.</p>
+          <a class="read" href="sumayiya.html">Read my journal ↗</a>
+        </article>
+
+        <article class="member">
+          <img src="images/umar.jpg" alt="MIREMBE SHURAIFAH UMAR">
+          <p class="topic">Modest fashion</p>
+          <h3>MIREMBE SHURAIFAH UMAR</h3>
+          <p class="reg">Registration Number: 25/U/03884/PS</p>
+          <p class="bio">Thoughtful and quietly assured, Shuraifah explores how an abaya can express faith, comfort and individual taste.</p>
+          <a class="read" href="shuraifah.html">Read my journal ↗</a>
+        </article>
+
+        <article class="member">
+          <img src="images/ian.jpg" alt="KYEYUNE IAN">
+          <p class="topic">Portraiture</p>
+          <h3>KYEYUNE IAN</h3>
+          <p class="reg">Registration Number: 25/U/03842/PS</p>
+          <p class="bio">Ian brings the same curiosity to a new conversation and a blank sketchbook. His portraits begin with looking closely.</p>
+          <a class="read" href="ian.html">Read my journal ↗</a>
+        </article>
+
+        <article class="member">
+          <img src="images/martin.jpg" alt="SSEKYEWA MARTIN">
+          <p class="topic">Catering</p>
+          <h3>SSEKYEWA MARTIN</h3>
+          <p class="reg">Registration Number: 25/U/04101/PS</p>
+          <p class="bio">Observant and disciplined, Martin puts his energy into the details of a meal and the people gathered around it.</p>
+          <a class="read" href="martin.html">Read my journal ↗</a>
+        </article>
+
+        <article class="member">
+          <img src="images/had.jpg" alt="Mwesigwa Daniel">
+          <p class="topic">Sports</p>
+          <h3>MWESIGWA DANIEL</h3>
+          <p class="reg">Registration Number: 23/U/12547/PS</p>
+          <p class="bio">Daniel turns his passion for sports into an opportunity to make friends with various people as well as dressing them up in the best attire.</p>
+          <a class="read" href="My-journal.html">Read my journal ↗</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- Philosophy -->
+    <section id="philosophy" class="philosophy">
+      <p class="eyebrow">Our philosophy</p>
+      <h2>What we make time for.</h2>
+      <p>In a lecture hall, we share a timetable. Step outside and our days take different shapes. One of us is helping someone choose a cologne. Another is considering how a sleeve should fall. A face catches Ian’s eye while Martin is thinking about what to serve.</p>
+      <p>We made this journal to give those hours a place of their own. Friendship gives us room to try things out, and working on something we care about teaches us what we want to do next.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="brand" href="index.html"><strong>G4</strong> Beyond the Classroom</a>
+    <nav aria-label="Journals">
+      <a href="sumayiya.html">Sumaiya</a>
+      <a href="shuraifah.html">Shuraifah</a>
+      <a href="ian.html">Ian</a>
+      <a href="martin.html">Martin</a>
+      <a href="My-journal.html">Daniel</a>
+    </nav>
+  </footer>
+</body>
+</html>

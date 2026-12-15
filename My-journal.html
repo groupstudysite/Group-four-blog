@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Take a look at all your favorite football kits, the new and the vintage.">
+<title>Daniel · The Jersey Hub | Group 4</title>
+<style>
+  header.site {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1.25rem 1.5rem;
+}
+header.site nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+header.site nav a {
+  color: #6b6560;
+  text-decoration: none;
+}
+header.site nav a:hover,
+header.site nav a[aria-current="page"] {
+  color: #1d1b19;
+}
+  :root {--bg:#fff8e7;--ink:#1d1a1f; --muted:#6a6470; --accent:#7a2e4d; --line:#e4dfe6; --card:#ffffff; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#17141a; --ink:#f1ecf3; --muted:#a79fb0; --accent:#d58aa8; --line:#2f2a34; --card:#1f1b24; }
+  }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:Georgia,"Times New Roman",serif; line-height:1.65; }
+  a { color:inherit; text-decoration:none; }
+  img { max-width:100%; display:block; }
+  a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, button:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+  .skip { position:absolute; left:-999px; top:0; background:var(--ink); color:var(--bg); padding:.5rem 1rem; }
+  .skip:focus { left:0; z-index:10; }
+
+  header, footer { display:flex; flex-wrap:wrap; gap:1rem; align-items:center; justify-content:space-between; padding:1.2rem 5vw; }
+  header { border-bottom:1px solid var(--line); }
+  footer { border-top:1px solid var(--line); margin-top:3rem; color:var(--muted); font-size:.95rem; }
+  .brand b { color:var(--accent); margin-right:.4rem; }
+  nav { display:flex; gap:1.4rem; flex-wrap:wrap; }
+  nav a:hover, nav a[aria-current] { color:var(--accent); }
+
+  main { max-width:1000px; margin:0 auto; padding:0 5vw; }
+  .kicker { color:var(--accent); font-style:italic; margin:0; }
+  h1 { font-size:clamp(2.6rem,8vw,5rem); line-height:1.05; margin:.4rem 0 1rem; }
+  h2 { font-size:1.7rem; margin:0 0 .6rem; }
+  p { max-width:62ch; }
+
+  .hero { display:grid; gap:2rem; align-items:center; padding:3rem 0 2rem; grid-template-columns:1.3fr 1fr; }
+  .hero .lead { color:var(--muted); font-size:1.15rem; }
+  .hero-img { width:100%; aspect-ratio:3/4; object-fit:cover; border:1px solid var(--line); background:var(--line); }
+  .btn { display:inline-block; border:1px solid var(--accent); background:var(--accent); color:#fff; padding:.7rem 1.4rem; font:inherit; cursor:pointer; border-radius:2px; }
+  .btn:hover { filter:brightness(1.1); }
+  .btn.ghost { background:transparent; color:var(--accent); margin-left:.5rem; }
+  @media (prefers-color-scheme: dark) { .btn { color:#17141a; } }
+
+  section { padding:2.5rem 0 0; }
+  .filters { display:flex; gap:.5rem; flex-wrap:wrap; margin:1rem 0 1.5rem; }
+  .filters button { font:inherit; background:transparent; color:var(--ink); border:1px solid var(--line); padding:.4rem 1rem; cursor:pointer; border-radius:2px; }
+  .filters button[aria-pressed="true"] { background:var(--ink); color:var(--bg); border-color:var(--ink); }
+
+  .grid { display:grid; gap:1.2rem; grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); }
+  .kit { background:var(--card); border:1px solid var(--line); padding:1rem; }
+  .kit[hidden] { display:none; }
+  .kit img { width:100%; aspect-ratio:4/5; object-fit:cover; background:var(--line); }
+  .kit img.whole { object-fit:contain; background:#fff; }
+  .kit h3 { margin:.6rem 0 0; font-size:1.1rem; }
+  .kit p { margin:.2rem 0 0; color:var(--muted); font-size:.95rem; }
+
+  form { display:grid; gap:1rem; max-width:520px; }
+  label { display:grid; gap:.3rem; }
+  input, select, textarea { font:inherit; padding:.6rem .7rem; border:1px solid var(--line); background:var(--card); color:var(--ink); border-radius:2px; }
+
+  #note { color:var(--accent); min-height:1.5em; margin:0; white-space:pre-line; }
+  @media (max-width:720px) { .hero { grid-template-columns:1fr; } }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior:auto; } }
+#alerts-note { color:var(--accent); min-height:1.5em; margin:0; white-space:pre-line; }
+.checks { display:flex; gap:1rem; flex-wrap:wrap; border:1px solid var(--line); padding:.6rem .8rem; }
+.checks label { display:flex; gap:.4rem; align-items:center; }
+  </style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <a class="brand" href="index.html"><strong>G4</strong> Home</a>
+  <nav aria-label="Group members">
+    <ul>
+      <li><a href="sumayiya.html">Sumaiya</a></li>
+      <li><a href="shuraifah.html">Shuraifah</a></li>
+      <li><a href="ian.html">Ian</a></li>
+      <li><a href="martin.html">Martin</a></li>
+      <li><a href="My-journal.html" aria-current="page">Daniel</a></li>
+    </ul>
+  </nav>
+</header>
+<header>
+  <div class="brand"><b>Daniel</b>The Jersey Hub</div>
+  <nav aria-label="Main">
+    <a href="#home" aria-current="page">Home</a>
+    <a href="#kits">Kits</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="main">
+  <div class="hero" id="home">
+    
+
+    
+    <div>
+      <p class="kicker">Group 4 project</p>
+      <h1>Every kit has a story.</h1>
+      <p class="lead">Take a look at all your favorite football kits, the new and the vintage.</p>
+      <a class="btn" href="#kits">Browse kits</a>
+      <a class="btn ghost" href="#contact">Request a kit</a>
+    </div>
+        <figure style="margin:0">
+      <img class="hero-img" src="images/Daniel.jpg" alt="MWESIGWA DANIEL">
+      <p class="reg" style="font-size:.9rem;color:var(--muted);margin:.6rem 0 0"><strong>MWESIGWA DANIEL</strong><br>Registration Number: 23/U/12547/PS</p>
+    </figure>
+  </div>
+
+  <section id="kits" aria-labelledby="kits-h">
+    <h2 id="kits-h">The collection</h2>
+    <div class="filters" role="group" aria-label="Filter kits">
+      <button type="button" data-filter="all" aria-pressed="true">All</button>
+      <button type="button" data-filter="new" aria-pressed="false">New</button>
+      <button type="button" data-filter="vintage" aria-pressed="false">Vintage</button>
+    </div>
+    <div class="grid">
+      <article class="kit" data-era="vintage">
+        <img src="images/brazil-1970.jpg" alt="Brazil home shirt, 1970" loading="lazy">
+        <h3>Brazil home, 1970</h3><p>Vintage · yellow with green trim</p>
+      </article>
+      <article class="kit" data-era="vintage">
+        <img class="whole" src="images/netherlands-1974.jpg" alt="Netherlands home shirt, 1974" loading="lazy">
+        <h3>Netherlands home, 1974</h3><p>Vintage · orange with white trim</p>
+      </article>
+      <article class="kit" data-era="vintage">
+        <img src="images/argentina-1986.jpg" alt="Argentina home shirt, 1986" loading="lazy">
+        <h3>Argentina home, 1986</h3><p>Vintage · sky blue with white trim</p>
+      </article>
+      <article class="kit" data-era="new">
+        <img class="whole" src="images/spain-2026.jpg" alt="Spain home shirt, 2026" loading="lazy">
+        <h3>Spain home, 2026</h3><p>New · red with gold trim</p>
+      </article>
+      <article class="kit" data-era="new">
+        <img class="whole" src="images/france-2026.jpg" alt="France home shirt, 2026" loading="lazy">
+        <h3>France home, 2026</h3><p>New · navy with red trim</p>
+      </article>
+      <article class="kit" data-era="new">
+        <img class="whole" src="images/england-2026.jpg" alt="England home shirt, 2026" loading="lazy">
+        <h3>England home, 2026</h3><p>New · white with navy trim</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="about" aria-labelledby="about-h">
+    <h2 id="about-h">About The Jersey Hub</h2>
+    <p>The Jersey Hub is a small catalogue of football shirts, from the classics fans still talk about to this season's releases. Use the filters to switch between new and vintage kits.</p>
+  </section>
+
+  <section id="next" aria-labelledby="goals-h">
+    <h2 id="goals-h">What's the next chapter of my story</h2>
+    <p>I want to expand the Jersey hub to heights where it would be very much possible to help out the community by providing donations and other charitable services</p>
+  </section>
+<section id="alerts" aria-labelledby="alerts-h">
+  <h2 id="alerts-h">Get kit alerts</h2>
+  <p>Tell me which teams you follow and I'll let you know when a matching kit arrives.</p>
+  <form id="alerts-form">
+    <label>Your name <input name="aname" required autocomplete="name"></label>
+    <label>Email <input type="email" name="aemail" required autocomplete="email"></label>
+    <label>Favourite team <input name="team" placeholder="e.g. Brazil" required></label>
+    <fieldset class="checks">
+      <legend>I'm interested in</legend>
+      <label><input type="checkbox" name="era" value="New" checked> New kits</label>
+      <label><input type="checkbox" name="era" value="Vintage"> Vintage kits</label>
+    </fieldset>
+    <button class="btn" type="submit">Sign me up</button>
+    <p id="alerts-note" role="status"></p>
+  </form>
+</section>
+  <section id="contact" aria-labelledby="contact-h">
+    <h2 id="contact-h">Request a kit</h2>
+    <form id="form">
+      <label>Your name <input name="name" required autocomplete="name"></label>
+      <label>Email <input type="email" name="email" required autocomplete="email"></label>
+      <label>Kit type
+        <select name="type"><option>New</option><option>Vintage</option></select>
+      </label>
+      <label>Which kit are you looking for? <textarea name="msg" rows="4" required></textarea></label>
+      <button class="btn" type="submit">Send request</button>
+      <p id="note" role="status"></p>
+    </form>
+  </section>
+</main>
+
+<footer>
+    <a href="index.html">G4 · Beyond the Classroom</a>
+  <a href="sumayiya.html">Meet Sumaiya →</a>
+
+  <span>© 2026 Mwesigwa Daniel · The Jersey Hub</span>
+  <span>Group 4</span>
+</footer>
+
+<script>
+  document.querySelectorAll('.filters button').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var f = btn.dataset.filter;
+      document.querySelectorAll('.filters button').forEach(function (b) {
+        b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+      });
+      document.querySelectorAll('.kit').forEach(function (k) {
+        k.hidden = !(f === 'all' || k.dataset.era === f);
+      });
+    });
+  });
+  document.getElementById('form').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var f = new FormData(this);
+  document.getElementById('note').textContent =
+    'Preview only (nothing was sent)\n' +
+    'Name: ' + f.get('name') + '\n' +
+    'Email: ' + f.get('email') + '\n' +
+    'Kit type: ' + f.get('type') + '\n' +
+    'Looking for: ' + f.get('msg');
+});
+  });
+  document.getElementById('alerts-form').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var f = new FormData(this);
+  document.getElementById('alerts-note').textContent =
+    'Preview only (nothing was sent)\n' +
+    'Name: ' + f.get('aname') + '\n' +
+    'Team: ' + f.get('team') + '\n' +
+    'Interested in: ' + (f.getAll('era').join(', ') || '(none)');
+});
+</script>
+</body>
+</html>

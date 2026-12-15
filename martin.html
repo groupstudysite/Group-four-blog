@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Step inside Martin’s culinary journal for catering, hospitality, and creative plating ideas.">
+<title>Martin · Culinary Journal | Group 4</title>
+<style>
+  :root{
+--bg:#fff8e7;--ink:#26302a; --muted:#5d675f; --accent:#2f6b4a; --warm:#c8892f; --card:#fffdf8; --line:#ddd5c4;
+    --serif:"Playfair Display",Georgia,"Times New Roman",serif; --sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{--bg:#161d18; --ink:#eef2ea; --muted:#b0bbb1; --accent:#6fc196; --warm:#e0a84e; --card:#202a23; --line:#34423a}
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.65}
+  img{max-width:100%;display:block}
+  a{color:var(--accent)}
+  :focus-visible{outline:3px solid var(--warm);outline-offset:3px}
+  .skip{position:absolute;left:-999px;top:0;background:var(--ink);color:var(--bg);padding:.5rem 1rem}
+  .skip:focus{left:0;z-index:10}
+
+  header.site{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;align-items:center;padding:1rem 1.5rem;border-bottom:1px solid var(--line)}
+  .brand{font-family:var(--serif);text-decoration:none;color:var(--ink);font-size:1.1rem}
+  .brand strong{color:var(--accent)}
+  nav ul{display:flex;gap:1.25rem;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+  nav a{color:var(--muted);text-decoration:none}
+  nav a:hover,nav a[aria-current="page"]{color:var(--accent);text-decoration:underline}
+
+  main{max-width:1000px;margin:0 auto;padding:0 1.5rem}
+  section{padding:3.5rem 0}
+  h1,h2,h3{font-family:var(--serif);line-height:1.15;margin:0 0 .75rem}
+  h1{font-size:clamp(2.8rem,9vw,5.5rem)}
+  h1 em{color:var(--accent)}
+  h2{font-size:clamp(1.8rem,5vw,2.6rem)}
+  h3{font-size:1.25rem}
+  .kicker{color:var(--warm);font-weight:600;margin:0 0 .5rem}
+  figure{margin:0}
+  figcaption{font-size:.85rem;color:var(--muted);margin-top:.4rem}
+  .note{font-size:.85rem;color:var(--muted)}
+
+  .hero{display:grid;gap:2rem;align-items:center}
+  .hero img{border-radius:12px;width:100%}
+  @media(min-width:760px){.hero{grid-template-columns:1.1fr 1fr}}
+
+  .about{display:grid;gap:2rem;align-items:start}
+  .about img{border-radius:12px;width:100%;max-width:340px}
+  .reg{font-size:.9rem;color:var(--muted);margin-top:.6rem}
+  @media(min-width:760px){.about{grid-template-columns:340px 1fr}}
+
+  .menu{display:grid;gap:1rem;margin:1.5rem 0}
+  .course{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1.25rem}
+  .course .when{color:var(--warm);font-weight:600;font-size:.9rem}
+  @media(min-width:760px){.menu{grid-template-columns:repeat(3,1fr)}}
+
+  .pair{display:grid;gap:1rem;margin:1.5rem 0}
+  .pair img{border-radius:10px;width:100%;aspect-ratio:4/3;object-fit:cover}
+  @media(min-width:640px){.pair{grid-template-columns:1fr 1fr}}
+
+  .placeholder{border:1px dashed var(--line);border-radius:12px;padding:1.1rem;margin:1rem 0;color:var(--muted)}
+  .placeholder strong{display:block;color:var(--ink)}
+form{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1.5rem;display:grid;gap:1rem;max-width:620px;margin-top:1rem}
+label{display:grid;gap:.3rem;font-weight:600}
+input,select,textarea{font:inherit;padding:.65rem .8rem;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+textarea{min-height:110px}
+button.btn{background:var(--accent);color:#fff;border:0;border-radius:999px;padding:.75rem 1.4rem;font:inherit;cursor:pointer}
+button.btn:hover{filter:brightness(1.1)}
+#preview{border-left:4px solid var(--warm);padding:.75rem 1rem;background:var(--bg);border-radius:0 8px 8px 0;white-space:pre-line}
+#preview[hidden]{display:none}
+  .toc{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:.6rem 1.5rem;overflow-x:auto}
+.toc ul{display:flex;flex-wrap:nowrap;gap:1.25rem;list-style:none;margin:0;padding:0;white-space:nowrap}
+h2[id]{scroll-margin-top:4rem}
+.checklist{list-style:none;padding:0;margin:1rem 0;display:grid;gap:.6rem}
+.checklist li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.75rem 1rem}
+.checklist strong{color:var(--accent)}
+  footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;padding:2rem 1.5rem;border-top:1px solid var(--line);color:var(--muted)}
+  footer a{color:inherit}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site">
+  <a class="brand" href="index.html"><strong>G4</strong> Home</a>
+  <nav aria-label="Group members">
+    <ul>
+      <li><a href="sumayiya.html">Sumaiya</a></li>
+      <li><a href="shuraifah.html">Shuraifah</a></li>
+      <li><a href="ian.html">Ian</a></li>
+      <li><a href="martin.html" aria-current="page">Martin</a></li>
+          <li><a href="My-journal.html">Daniel</a> </li>
+        
+    </ul>
+  </nav>
+</header>
+  <nav class="toc" aria-label="On this page">
+  <ul>
+    <li><a href="#notes-h">About</a></li>
+    <li><a href="#tasting-h">Tasting page</a></li>
+    <li><a href="#serving-h">Serving table</a></li>
+    <li><a href="#checklist-h">Checklist</a></li>
+    <li><a href="#album-h">Album</a></li>
+    <li><a href="#buffet-h">Enquiries</a></li>
+  </ul>
+</nav>
+
+<main id="main">
+  <section class="hero">
+    <div>
+      <p class="kicker">Martin · Culinary journal</p>
+      <h1>At my <em>table.</em></h1>
+      <h2>Welcome to my kitchen.</h2>
+      <p>I’m Martin. While people settle around a table, I’m usually watching the details. Is everything ready together? Does the plate look inviting? That quiet work is where I feel most myself.</p>
+    </div>
+    <img src="images/martin5.jpg" alt="Culinary illustration of a carefully plated dish">
+  </section>
+
+  <section class="about" aria-labelledby="notes-h">
+    <figure>
+      <a href="images/martin1.jpg">
+        <img src="images/martin.jpg" alt="SSEKYEWA MARTIN">
+      </a>
+      <p class="reg"><strong>SSEKYEWA MARTIN</strong><br>Registration Number: 25/U/04101/PS</p>
+    </figure>
+    <div>
+      <p class="kicker">Kitchen notes</p>
+      <h2 id="notes-h">Before the first plate</h2>
+      <p>I like to think things through before I speak. I bring the same habit to catering. Working backwards from serving time gives every task a place, and following through matters more to me than making a fuss.</p>
+      <p>Outside class I spend time preparing food, arranging it, and thinking about the people who will eat it. Catering brings my independent streak and my appreciation for good company to the same table.</p>
+    </div>
+  </section>
+<section aria-labelledby="checklist-h">
+  <p class="kicker">Before the doors open</p>
+  <h2 id="checklist-h">My serving checklist</h2>
+  <ul class="checklist">
+    <li><strong>Work backwards</strong> from serving time to set each task's start</li>
+    <li><strong>Plates and cutlery first</strong> so guests never juggle a full plate</li>
+    <li><strong>Keep hot food hot</strong> and cold food cold until the last moment</li>
+    <li><strong>Leave room</strong> at the table so people can reach and move on</li>
+    <li><strong>Check in</strong> with guests to see what they still need</li>
+  </ul>
+</section>
+  <section aria-labelledby="tasting-h">
+    <p class="kicker">Catering &amp; presentation</p>
+    <h2 id="tasting-h">The tasting page</h2>
+    <p>Three plating ideas from the kinds of details I like to consider when planning a meal.</p>
+    <div class="menu">
+      <article class="course"><span class="when">To begin</span><h3>Garden vegetables</h3><p>Crisp shapes and contrasting colours give a small first plate a clear focus.</p></article>
+      <article class="course"><span class="when">At the centre</span><h3>A shared rice platter</h3><p>A generous centrepiece works best when everyone can serve themselves comfortably.</p></article>
+      <article class="course"><span class="when">To finish</span><h3>Seasonal fruit</h3><p>Careful cuts and a little space let the natural colours carry the plate.</p></article>
+    </div>
+    <p class="note">Illustrative dish concepts · planning examples</p>
+
+    <h2>Serving with purpose</h2>
+    <p>Quality begins with preparation. Creativity comes in how a meal looks and feels. Hospitality means noticing whether the person at the table has what they need.</p>
+    <p>My catering work is a way to practise those things beyond the classroom. I want to sharpen my planning, learn to price a menu responsibly, and build a service I can deliver with care.</p>
+  </section>
+
+  <section aria-labelledby="serving-h">
+    <p class="kicker">Catering notebook</p>
+    <h2 id="serving-h">Setting the serving table</h2>
+    <p>A close-up lets you see how food has been arranged in a tray. Step back and the question changes: can someone pick up a cup, reach the food and make room for the next person?</p>
+    <div class="pair">
+      <figure>
+        <a href="images/martin1.jpg"><img src="images/martin1.jpg" alt="Savoury bites arranged in metal serving trays" loading="lazy"></a>
+        <figcaption>Savoury bites arranged in metal serving trays</figcaption>
+      </figure>
+      <figure>
+        <a href="images/martin2.jpg"><img src="images/martin2.jpg" alt="A wider view of the table with trays, cups and stacks of plates" loading="lazy"></a>
+        <figcaption>A wider view of the table with trays, cups and stacks of plates</figcaption>
+      </figure>
+    </div>
+    <p class="note">Presentation study from my catering album. Event details, quantities and client feedback have not been supplied.</p>
+  </section>
+
+  <section aria-labelledby="album-h">
+    <p class="kicker">Personal album</p>
+    <h2 id="album-h">Away from the serving table</h2>
+    <div class="pair">
+      <figure>
+        <a href="images/martin3.jpg"><img src="images/martin3.jpg" alt="A smile for the camera during a quiet moment" loading="lazy"></a>
+        <figcaption>A smile for the camera during a quiet moment</figcaption>
+      </figure>
+      <figure>
+        <a href="images/martin4.jpg"><img src="images/martin4.jpg" alt="Another view from the same personal album" loading="lazy"></a>
+        <figcaption>Another view from the same personal album</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section aria-labelledby="buffet-h">
+    <p class="kicker">Around the table</p>
+    <h2 id="buffet-h">What makes a buffet easy to use?</h2>
+    <p>Picture arriving with one hand already holding a plate. Where would you put the cutlery? That small question is a good way to begin thinking about hospitality.</p>
+    <div class="placeholder"><strong>Guest photographs and reflections</strong>This space is ready for guest photographs and genuine feedback from catering events, once contributors give permission.</div>
+    <form id="catering">
+  <h3>Catering enquiry</h3>
+  <label>Your name <input type="text" name="name" required autocomplete="name"></label>
+  <label>Email or telephone number <input type="text" name="contact" required autocomplete="email"></label>
+  <label>Type of event
+    <select name="event">
+      <option>Family gathering</option>
+      <option>Birthday or celebration</option>
+      <option>Office or school event</option>
+      <option>Not sure yet</option>
+    </select>
+  </label>
+  <label>Number of guests <input type="number" name="guests" min="1" placeholder="e.g. 25"></label>
+  <label>Tell me about your event <textarea name="message"></textarea></label>
+  <button class="btn" type="submit">Preview enquiry</button>
+  <div id="preview" role="status" aria-live="polite" hidden></div>
+  <p class="note">Demo form. Your enquiry is previewed on this device only and never sent or stored.</p>
+</form>
+  </section>
+ 
+</main>
+
+<footer>
+  <a href="index.html">G4 · Beyond the Classroom</a>
+  <a href="My-journal.html">Meet Daniel →</a>
+</footer>
+  <script>
+  document.getElementById('catering').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var f = new FormData(this), box = document.getElementById('preview');
+    box.textContent = 'Preview only (nothing was sent)\n' +
+      'Name: ' + f.get('name') + '\n' +
+      'Contact: ' + f.get('contact') + '\n' +
+      'Event: ' + f.get('event') + '\n' +
+      'Guests: ' + (f.get('guests') || '(not given)') + '\n' +
+      'Message: ' + (f.get('message') || '(none)');
+    box.hidden = false;
+  });
+</script>
+</body>
+</html>
